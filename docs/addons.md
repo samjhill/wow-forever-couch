@@ -57,6 +57,7 @@ First-run must be in **Desktop Mode** (Gaming Mode cannot finish the GUI setup):
 | Questie | 334372 | `Questie-v12.6.2.zip` (`## Version: 12.6.2`, `Questie_Camelot.toc` is `16001`) | **QuestieDB** | Quest tracker, map pins, and arrow. Its Questie/pfQuest icon theme turns off Forever’s shaded map areas (`questPOI`) |
 | CouchQuestArea | repo `addons/` | — | — | Turns `questPOI` back on so the map still shades where to travel, and leaves Questie pins enabled (`/couchquestarea`) |
 | QuestieDB | 1696795 | `QuestieDB-1.0.11-Forever.zip` (`## Version: 1.0.11`, `QuestieDB_Camelot.toc` is `16001`) | — | Quest, NPC, and object locations Questie draws on the map. Some Forever-only quests can still be missing upstream |
+| Forever Dungeon Routes | 1735098 | `ForeverDungeonRoutes-1.5.5.zip` (`## Interface: 16001`) | — | Dungeon and raid route map (`/fdr`). Leave **My position in dungeons** off so it does not take the quest-navigation marker from Questie |
 | Hunter's Field Guide | 1715100 | `HuntersFieldGuide-1.5.0.zip` (`1.60.1`) | — | Hunter beast journal: tames, abilities, and spawns |
 | What's Training? | 324944 | `WhatsTraining-11.4.11.zip` (`1.60.1`) | — | Spellbook list of class and profession spells you can learn at your level. `/wt` on Forever |
 | Lore Forever | 1715510 | `LoreForever.zip` (`## Version: 0.37.0`, `## Interface: 16001`) | ships `LoreForever_Voice_Default*` | Zone/NPC/quest lore panel + optional story narration (`/lore`) |
@@ -134,7 +135,7 @@ Exact Plater profile import is **untested** until Forever is playable.
 
 ## Launch-day tests (leave unchecked until live client)
 
-- [x] Character `Chain-Milk` / account `SAMUHILL` exists; AddOns.txt enables Immersion, Spoken (+ modules and English audio), CouchDictateRoute, Syndicator, Baganator, Leatrix_Plus, Plater, LoreForever (+ Voice_Default*), TheFishingLog, ForeverLootSparkles, NodeSight, QuestieDB, Questie, CouchQuestArea (DialogKey, ConsolePort, ForeverVO, and GatherRadar removed)
+- [x] Character `Chain-Milk` / account `SAMUHILL` exists; AddOns.txt enables Immersion, Spoken (+ modules and English audio), CouchDictateRoute, Syndicator, Baganator, Leatrix_Plus, Plater, LoreForever (+ Voice_Default*), TheFishingLog, ForeverLootSparkles, NodeSight, QuestieDB, Questie, ForeverDungeonRoutes, CouchQuestArea (DialogKey, ConsolePort, ForeverVO, and GatherRadar removed)
 - [x] Staged addons (BigWigs, GTFO, Talents Forever, Auctionator) **absent** from AddOns.txt / not in live enable set
 - [ ] Open bags → Baganator UI (gamepad B opens and closes); tooltip counts via Syndicator
 - [ ] `/leatrix` options open
@@ -154,4 +155,4 @@ Exact Plater profile import is **untested** until Forever is playable.
 
 ## In-game commands (after first login)
 
-`/immersion`, `/sp options`, `/cdr status`, `/leatrix`, `/bgr` (alias `/baganator`), `/lore` (alias `/lf`), `/tfl` (`journal` / `here` / `config`), `/wt`, Plater options (slash per Plater TOC).
+`/immersion`, `/sp options`, `/cdr status`, `/leatrix`, `/bgr` (alias `/baganator`), `/lore` (alias `/lf`), `/tfl` (`journal` / `here` / `config`), `/wt`, `/fdr`, Plater options (slash per Plater TOC).

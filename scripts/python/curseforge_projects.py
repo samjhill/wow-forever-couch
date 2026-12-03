@@ -70,6 +70,9 @@ QOL = [
     # Preferring "+v1.0" kept the October bundled file and skipped later map data.
     CurseForgeProject(334372, "Questie"),
     CurseForgeProject(1696795, "QuestieDB", name_filter="forever"),
+    # Dungeon map routes. Position arrow is off by default so it does not
+    # take Forever's quest-navigation marker away from Questie.
+    CurseForgeProject(1735098, "Forever Dungeon Routes"),
     # Beast journal (tames, abilities, spawns). 1.5.0 is the Forever 1.60.1 file.
     CurseForgeProject(1715100, "Hunter's Field Guide"),
     # Spellbook list of trainer spells you can learn now. Far more used than TrainerSpells.
