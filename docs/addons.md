@@ -57,6 +57,8 @@ First-run must be in **Desktop Mode** (Gaming Mode cannot finish the GUI setup):
 | Questie | 334372 | `Questie-v12.6.2.zip` (`## Version: 12.6.2`, `Questie_Camelot.toc` is `16001`) | **QuestieDB** | Quest tracker, map pins, and arrow. Its Questie/pfQuest icon theme turns off Forever’s shaded map areas (`questPOI`) |
 | CouchQuestArea | repo `addons/` | — | — | Turns `questPOI` back on so the map still shades where to travel, and leaves Questie pins enabled (`/couchquestarea`) |
 | QuestieDB | 1696795 | `QuestieDB-1.0.11-Forever.zip` (`## Version: 1.0.11`, `QuestieDB_Camelot.toc` is `16001`) | — | Quest, NPC, and object locations Questie draws on the map. Some Forever-only quests can still be missing upstream |
+| Hunter's Field Guide | 1715100 | `HuntersFieldGuide-1.5.0.zip` (`1.60.1`) | — | Hunter beast journal: tames, abilities, and spawns |
+| What's Training? | 324944 | `WhatsTraining-11.4.11.zip` (`1.60.1`) | — | Spellbook list of class and profession spells you can learn at your level. `/wt` on Forever |
 | Lore Forever | 1715510 | `LoreForever.zip` (`## Version: 0.37.0`, `## Interface: 16001`) | ships `LoreForever_Voice_Default*` | Zone/NPC/quest lore panel + optional story narration (`/lore`) |
 | The Fishing Log | 1702832 | `TheFishingLog-1.0.0.zip` (`## Version: 1.0.0`, `## Interface: 16001`) | optional Auctionator/TSM for catch value | Catch log, journal, spot records, matches (`/tfl`) |
 
@@ -152,4 +154,4 @@ Exact Plater profile import is **untested** until Forever is playable.
 
 ## In-game commands (after first login)
 
-`/immersion`, `/sp options`, `/cdr status`, `/leatrix`, `/bgr` (alias `/baganator`), `/lore` (alias `/lf`), `/tfl` (`journal` / `here` / `config`), Plater options (slash per Plater TOC).
+`/immersion`, `/sp options`, `/cdr status`, `/leatrix`, `/bgr` (alias `/baganator`), `/lore` (alias `/lf`), `/tfl` (`journal` / `here` / `config`), `/wt`, Plater options (slash per Plater TOC).

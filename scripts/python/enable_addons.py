@@ -21,6 +21,8 @@ DEFAULT_ENABLE = [
     "AutoFeed", "SmartRebuff",
     "QuestieDB", "Questie",
     "CouchQuestArea",
+    "HuntersFieldGuide",
+    "WhatsTraining",
 ]
 
 DEFAULT_DISABLE = [

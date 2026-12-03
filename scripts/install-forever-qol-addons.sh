@@ -132,9 +132,15 @@ fetch_forever 334372
 QUESTIE_ZIP="$FETCHED_NAME"
 fetch_forever 1696795 forever
 QUESTIEDB_ZIP="$FETCHED_NAME"
+# Hunter's Field Guide — tameable beast journal
+fetch_forever 1715100
+HFG_ZIP="$FETCHED_NAME"
+# What's Training? — spells you can learn at the class trainer
+fetch_forever 324944
+WT_ZIP="$FETCHED_NAME"
 
 echo "=== install into AddOns (preserve couch stack) ==="
-for z in "$SYN_ZIP" "$BAG_ZIP" "$LEA_ZIP" "$PLA_ZIP" "$LORE_ZIP" "$FISH_ZIP" "$SPARKLE_ZIP" "$NODESIGHT_ZIP" "$AUTOFEED_ZIP" "$SMARTREBUFF_ZIP" "$QUESTIE_ZIP" "$QUESTIEDB_ZIP"; do
+for z in "$SYN_ZIP" "$BAG_ZIP" "$LEA_ZIP" "$PLA_ZIP" "$LORE_ZIP" "$FISH_ZIP" "$SPARKLE_ZIP" "$NODESIGHT_ZIP" "$AUTOFEED_ZIP" "$SMARTREBUFF_ZIP" "$QUESTIE_ZIP" "$QUESTIEDB_ZIP" "$HFG_ZIP" "$WT_ZIP"; do
   unzip_addon_dirs "$z" "$DEST"
 done
 rm -rf "${DEST}/GatherRadar"
@@ -176,6 +182,8 @@ done
   echo "- $SMARTREBUFF_ZIP"
   echo "- $QUESTIE_ZIP"
   echo "- $QUESTIEDB_ZIP"
+  echo "- $HFG_ZIP"
+  echo "- $WT_ZIP"
   echo
   echo "## staged zips (NOT in AddOns / not enabled)"
   echo "- $BW_ZIP"
