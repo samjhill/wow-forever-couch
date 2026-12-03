@@ -23,6 +23,7 @@ ADDONS=(
   SmartRebuff
   QuestieDB
   Questie
+  ForeverDungeonRoutes
   CouchQuestArea
 )
 # Removed from couch stack (Immersion covers quest/gossip; SmartRebuff replaced custom buffs)

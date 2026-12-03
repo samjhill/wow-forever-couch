@@ -20,6 +20,7 @@ DEFAULT_ENABLE = [
     "TheFishingLog", "ForeverLootSparkles", "NodeSight",
     "AutoFeed", "SmartRebuff",
     "QuestieDB", "Questie",
+    "ForeverDungeonRoutes",
     "CouchQuestArea",
     "HuntersFieldGuide",
     "WhatsTraining",
