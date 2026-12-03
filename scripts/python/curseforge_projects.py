@@ -70,6 +70,10 @@ QOL = [
     # Preferring "+v1.0" kept the October bundled file and skipped later map data.
     CurseForgeProject(334372, "Questie"),
     CurseForgeProject(1696795, "QuestieDB", name_filter="forever"),
+    # Beast journal (tames, abilities, spawns). 1.5.0 is the Forever 1.60.1 file.
+    CurseForgeProject(1715100, "Hunter's Field Guide"),
+    # Spellbook list of trainer spells you can learn now. Far more used than TrainerSpells.
+    CurseForgeProject(324944, "What's Training?"),
 ]
 
 # Repo-owned helpers. CurseForge zips must not replace these.
