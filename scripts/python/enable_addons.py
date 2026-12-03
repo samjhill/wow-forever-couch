@@ -36,6 +36,7 @@ DEFAULT_DISABLE = [
     "ForeverVO_Data_Forever_Quests", "ForeverVO_Data_Forever_Gossip", "ForeverVO_Data_Books",
     "SpokenPlayer", "SpokenQuests", "SpokenZones", "SpokenBooks",
     "GatherRadar",
+    "LoreForever_Voice_QuestGivers_Start",
 ]
 
 

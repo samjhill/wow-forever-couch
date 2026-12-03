@@ -25,6 +25,19 @@ import unzip_addons  # noqa: E402
 STATE_NAME = "curseforge-installed.json"
 
 
+def _mirror_forever_toc(addons: Path, folder: str, source_name: str) -> None:
+    src = addons / folder / source_name
+    if not src.is_file():
+        return
+    text = src.read_text(encoding="utf-8")
+    for flavor in ("Forever", "Camelot"):
+        dest = addons / folder / f"{folder}_{flavor}.toc"
+        if dest.is_file() and dest.read_text(encoding="utf-8") == text:
+            continue
+        dest.write_text(text, encoding="utf-8")
+        print(f"toc {dest.name}")
+
+
 def game_running() -> bool:
     if sys.platform == "win32":
         try:
@@ -121,6 +134,11 @@ def main() -> int:
             if name not in curseforge_projects.DO_NOT_AUTO_ENABLE
         )
         print(f"updated {label}: {', '.join(installed) or zip_path.name}")
+
+    # Forever loads Addon_Forever.toc (older builds used _Camelot). Hunter's
+    # Field Guide ships the 16001 file as _Mainline.toc only.
+    if not args.dry_run:
+        _mirror_forever_toc(args.addons, "HuntersFieldGuide", "HuntersFieldGuide_Mainline.toc")
 
     if not args.dry_run:
         save_state(state_path, state)

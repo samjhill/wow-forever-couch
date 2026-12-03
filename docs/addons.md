@@ -66,7 +66,7 @@ First-run must be in **Desktop Mode** (Gaming Mode cannot finish the GUI setup):
 
 **DialogKey:** Not installed. Immersion already owns keyboard/gamepad quest + gossip confirms (`padaccept` = PAD1); DialogKey would only add StaticPopup Space-click and overlaps Immersion’s baked-in numbers.
 
-**Lore Forever:** Lore Q&A and zone primers, not the quest dubber. Leave **Speak quest dialogue** off (addon default). Do **not** install Lore Forever Quest Dialogue packs or Chatty Little NPC alongside Spoken. Spoken already narrates places; turn off one of the two if zone stories play twice. Optional extra narrator language packs are fine; male English packs ship in the main zip. Untested in live Forever until launch checklist.
+**Lore Forever:** Lore Q&A and zone primers, not the quest dubber. Leave **Speak quest dialogue** off (addon default). The zip may include `LoreForever_Voice_QuestGivers_Start`; the updater leaves that pack disabled so it does not talk over Spoken. Do **not** enable Lore Forever Quest Dialogue packs or Chatty Little NPC alongside Spoken. Spoken already narrates places; turn off one of the two if zone stories play twice. Optional extra narrator language packs are fine; male English packs ship in the main zip. Untested in live Forever until launch checklist.
 
 **The Fishing Log:** Forever-only fishing tracker. No overlap with the couch stack (profession QoL). Optional Auctionator pricing stays available once Auctionator is activated from staging. Untested in live Forever until launch checklist.
 

@@ -80,7 +80,8 @@ QOL = [
 REPO_OWNED = ("CouchDictateRoute", "PlaterQuestPin", "CouchQuestArea")
 
 # Addons the updater may install but should not force on.
-DO_NOT_AUTO_ENABLE = ()
+# Spoken already narrates quests. Lore's quest-giver pack talks over it.
+DO_NOT_AUTO_ENABLE = ("LoreForever_Voice_QuestGivers_Start",)
 
 
 def update_projects() -> list[CurseForgeProject]:
