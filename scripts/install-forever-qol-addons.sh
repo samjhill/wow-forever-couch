@@ -143,6 +143,12 @@ echo "=== install into AddOns (preserve couch stack) ==="
 for z in "$SYN_ZIP" "$BAG_ZIP" "$LEA_ZIP" "$PLA_ZIP" "$LORE_ZIP" "$FISH_ZIP" "$SPARKLE_ZIP" "$NODESIGHT_ZIP" "$AUTOFEED_ZIP" "$SMARTREBUFF_ZIP" "$QUESTIE_ZIP" "$QUESTIEDB_ZIP" "$HFG_ZIP" "$WT_ZIP"; do
   unzip_addon_dirs "$z" "$DEST"
 done
+# Forever loads Addon_Forever.toc. Hunter's Field Guide ships that build as _Mainline.toc.
+HFG_DIR="${DEST}/HuntersFieldGuide"
+if [[ -f "${HFG_DIR}/HuntersFieldGuide_Mainline.toc" ]]; then
+  cp -f "${HFG_DIR}/HuntersFieldGuide_Mainline.toc" "${HFG_DIR}/HuntersFieldGuide_Forever.toc"
+  cp -f "${HFG_DIR}/HuntersFieldGuide_Mainline.toc" "${HFG_DIR}/HuntersFieldGuide_Camelot.toc"
+fi
 rm -rf "${DEST}/GatherRadar"
 # Drop previous custom buff stack
 rm -rf "${DEST}/CouchBuffReminder" "${DEST}/SelfBuffs"
