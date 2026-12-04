@@ -61,7 +61,7 @@ First-run must be in **Desktop Mode** (Gaming Mode cannot finish the GUI setup):
 | Hunter's Field Guide | 1715100 | `HuntersFieldGuide-1.5.0.zip` (`1.60.1`) | — | Hunter beast journal: tames, abilities, and spawns |
 | What's Training? | 324944 | `WhatsTraining-11.4.11.zip` (`1.60.1`) | — | Spellbook list of class and profession spells you can learn at your level. `/wt` on Forever |
 | Lore Forever | 1715510 | `LoreForever.zip` (`## Version: 0.37.0`, `## Interface: 16001`) | ships `LoreForever_Voice_Default*` | Zone/NPC/quest lore panel + optional story narration (`/lore`) |
-| The Fishing Log | 1702832 | `TheFishingLog-1.0.0.zip` (`## Version: 1.0.0`, `## Interface: 16001`) | optional Auctionator/TSM for catch value | Catch log, journal, spot records, matches (`/tfl`) |
+| The Fishing Log | 1702832 | `TheFishingLog-1.1.8.zip` (`## Version: 1.1.8`, `## Interface: 16001`) | optional Auctionator/TSM for catch value | Catch log, journal, spot records, matches (`/tfl`). 1.0.x crashes on Forever's secret values |
 
 **Nameplate choice:** Plater (not Platynator). Plater Forever file exists and better matches bear-tank needs (threat colors, enemy casts, scripting). Do not install both.
 
@@ -150,7 +150,7 @@ Exact Plater profile import is **untested** until Forever is playable.
 ## Compatibility evidence (research date 2026-11-03)
 
 - CurseForge files API: Forever candidates selected when `gameVersions` contains `1.60.x`
-- Installed TOC checks on box after unzip: Leatrix_Plus and Plater Forever builds are `16001`-only; LoreForever `0.37.0` and TheFishingLog `1.0.0` are `16001`-only. Baganator **852** and Syndicator **290** list game version `1.60.1` (checked 2026-11-13). 852’s changelog is “Gamepad: Forever: Fix B shortcut”
+- Installed TOC checks on box after unzip: Leatrix_Plus and Plater Forever builds are `16001`-only; LoreForever `0.37.0` and TheFishingLog `1.1.8` are `16001`-only. Immersion's base toc also lists older interfaces, so the installer adds `Immersion_Forever.toc` / `Immersion_Camelot.toc` at `16001` or the client disables it. Baganator **852** and Syndicator **290** list game version `1.60.1` (checked 2026-11-13). 852’s changelog is “Gamepad: Forever: Fix B shortcut”
 - Community matrix (forevermastery Forever compatibility, Oct 31 2026) aligned with these Forever files. Questie `v12.6.2` and QuestieDB `1.0.11` (Forever) list `1.60.1`. The old `+v1.0` filename preference kept `v12.3.1+v1.0.9` (26 Oct 2026) and never installed later map data. Some Forever-only quests can still be missing upstream
 
 ## In-game commands (after first login)
