@@ -28,6 +28,16 @@ These are normal account macros. Drag them onto the gamepad bar. Quit Forever be
 /cast Fishing
 ```
 
+**Pull** (`./scripts/pin-pull-macro.sh`) — bear pull. Marks the target with a skull (`/tm 8`), casts Faerie Fire (Feral, then Faerie Fire), and says `target <name>` in party:
+
+```
+#showtooltip
+/tm 8
+/cast Faerie Fire (Feral)
+/cast Faerie Fire
+/p target %t
+```
+
 **Wand** (`./scripts/pin-wand-macro.sh`) — start wand auto-shot. `!Shoot` keeps it going if the button is pressed again:
 
 ```

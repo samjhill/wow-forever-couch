@@ -28,8 +28,8 @@ Draft for **WoW: Forever** level-together content. Verify ability names on the B
 | D-pad L | High | Survival Instincts / major defensive |
 | D-pad R | Medium | Enrage / rage gen |
 | D-pad D | Medium | Barkskin / secondary defensive |
-| RB+A | Medium | Skull mark |
-| RB+X | Medium | Moonfire / Faerie Fire (threat/utility) |
+| RB+A | Medium | **Pull** macro: skull + Faerie Fire + party `target <name>` |
+| RB+X | Medium | Moonfire / extra threat |
 | RB+Y | Medium | Challenging Roar (AoE taunt when available) |
 | RB+B | High | Cancel form / humanoid interact / mount form |
 | Select | — | Game menu |
