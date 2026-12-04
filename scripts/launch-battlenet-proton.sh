@@ -54,6 +54,9 @@ if [[ -d "${WOW_FOREVER}/WTF/Account" ]]; then
   if [[ -x "${REPO_ROOT}/scripts/pin-pull-macro.sh" ]]; then
     "${REPO_ROOT}/scripts/pin-pull-macro.sh" >/tmp/wow-forever-couch-pin-pull.log 2>&1 || true
   fi
+  if [[ -x "${REPO_ROOT}/scripts/pin-mana-break-macro.sh" ]]; then
+    "${REPO_ROOT}/scripts/pin-mana-break-macro.sh" >/tmp/wow-forever-couch-pin-mana-break.log 2>&1 || true
+  fi
 fi
 
 # App setting: When launching a game → Exit Battle.net completely, after the game is up.

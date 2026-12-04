@@ -86,6 +86,7 @@ if forever_client_ready; then
     "${REPO_ROOT}/scripts/pin-voiceover-prefs.sh" || true
     "${REPO_ROOT}/scripts/pin-wand-macro.sh" || true
     "${REPO_ROOT}/scripts/pin-pull-macro.sh" || true
+    "${REPO_ROOT}/scripts/pin-mana-break-macro.sh" || true
   else
     echo "No WTF/Account yet — first in-game login creates it; launch script will enable addons after that."
   fi
