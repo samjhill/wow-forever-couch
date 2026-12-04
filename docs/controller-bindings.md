@@ -38,6 +38,14 @@ These are normal account macros. Drag them onto the gamepad bar. Quit Forever be
 /p target %t
 ```
 
+**ManaBreak** (`./scripts/pin-mana-break-macro.sh`) — sit and tell the party `mana break`:
+
+```
+#showtooltip
+/sit
+/p mana break
+```
+
 **Wand** (`./scripts/pin-wand-macro.sh`) — start wand auto-shot. `!Shoot` keeps it going if the button is pressed again:
 
 ```
