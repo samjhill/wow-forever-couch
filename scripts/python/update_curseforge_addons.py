@@ -25,6 +25,40 @@ import unzip_addons  # noqa: E402
 STATE_NAME = "curseforge-installed.json"
 
 
+# Base tocs that list 16001 after another interface. Forever then treats the
+# addon as out of date and the character AddOns list turns it off again.
+FOREVER_INTERFACE_FOLDERS = ("Immersion",)
+
+
+def ensure_forever_interface_tocs(addons: Path) -> None:
+    """Write Addon_Forever.toc and Addon_Camelot.toc with interface 16001."""
+    for folder in FOREVER_INTERFACE_FOLDERS:
+        src = addons / folder / f"{folder}.toc"
+        if not src.is_file():
+            continue
+        raw = src.read_text(encoding="utf-8")
+        if "16001" not in raw:
+            continue
+        nl = "\r\n" if "\r\n" in raw else "\n"
+        lines = []
+        replaced = False
+        for line in raw.splitlines():
+            if not replaced and line.startswith("## Interface:"):
+                lines.append("## Interface: 16001")
+                replaced = True
+            else:
+                lines.append(line)
+        if not replaced:
+            continue
+        body = nl.join(lines) + nl
+        for flavor in ("Forever", "Camelot"):
+            dest = addons / folder / f"{folder}_{flavor}.toc"
+            if dest.is_file() and dest.read_text(encoding="utf-8") == body:
+                continue
+            dest.write_text(body, encoding="utf-8")
+            print(f"toc {dest.name}")
+
+
 def _mirror_forever_toc(addons: Path, folder: str, source_name: str) -> None:
     src = addons / folder / source_name
     if not src.is_file():
@@ -139,6 +173,7 @@ def main() -> int:
     # Field Guide ships the 16001 file as _Mainline.toc only.
     if not args.dry_run:
         _mirror_forever_toc(args.addons, "HuntersFieldGuide", "HuntersFieldGuide_Mainline.toc")
+        ensure_forever_interface_tocs(args.addons)
 
     if not args.dry_run:
         save_state(state_path, state)

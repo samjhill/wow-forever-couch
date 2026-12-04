@@ -95,6 +95,12 @@ def main() -> None:
             shutil.rmtree(p)
             print(f"removed {name}")
 
+    # Immersion's base toc leads with another interface. Forever disables it
+    # unless a 16001 Forever/Camelot toc is present.
+    import update_curseforge_addons
+
+    update_curseforge_addons.ensure_forever_interface_tocs(addons)
+
     print(f"Installed into {addons}")
     for name in sorted(os.listdir(addons)):
         print(name)
