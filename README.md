@@ -68,7 +68,7 @@ With Forever installed at least once (so `_forever_/Interface/AddOns` exists):
 ./scripts/install-forever-addons.sh        # Immersion, Spoken + English voice packs
 ./scripts/install-couch-dictate-route.sh   # sticky chat for dictation
 ./scripts/install-forever-qol-addons.sh    # Leatrix/…/Questie; stages BigWigs/GTFO/…
-./scripts/install-curseforge-update-timer.sh  # refresh CurseForge Forever files daily
+./scripts/install-curseforge-update-timer.sh  # refresh CurseForge Forever files after boot, wake, or 04:00
 ./scripts/enable-forever-addons.sh         # after first login / WTF/Account exists (also on Battle.net launch)
 ./scripts/pin-voiceover-prefs.sh           # Immersion TTS off; Spoken voice only
 ./scripts/pin-forever-graphics.sh          # D3D11 + 60 FPS cap (NVIDIA/Proton); also runs on Battle.net launch
