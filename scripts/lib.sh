@@ -43,16 +43,56 @@ fi
 # Setup drops Battle.net.exe under .battle.net/.extract before it writes
 # .product.db and Launcher.db. Launching that copy shows
 # "required application data could not be found".
+battlenet_root() {
+  printf '%s' "${WOW_PREFIX}/pfx/drive_c/Program Files (x86)/Battle.net"
+}
+
 battlenet_app_ready() {
-  local root="${WOW_PREFIX}/pfx/drive_c/Program Files (x86)/Battle.net"
+  local root
+  root="$(battlenet_root)"
   [[ -s "${root}/.product.db" && -f "${root}/Launcher.db" ]]
+}
+
+# Interrupted client updates delete Battle.net.exe and leave the downloaded
+# stub as temp_<hash>.exe. Restore the launcher so Gaming Mode can start.
+repair_battlenet_launcher() {
+  local root extract dest candidate
+  root="$(battlenet_root)"
+  extract="${root}/.battle.net/.extract"
+  dest="${root}/Battle.net.exe"
+  if [[ -f "$dest" ]]; then
+    return 0
+  fi
+  if [[ -f "${extract}/Battle.net.exe" ]]; then
+    cp -f "${extract}/Battle.net.exe" "$dest"
+    return 0
+  fi
+  candidate=""
+  if [[ -d "$extract" ]]; then
+    # Newest leftover stub from a Battle.net self-update.
+    candidate="$(ls -1t "$extract"/temp_*.exe 2>/dev/null | head -1 || true)"
+  fi
+  if [[ -n "${candidate:-}" && -f "$candidate" ]] && python3 - "$candidate" << 'PY'
+import sys
+from pathlib import Path
+data = Path(sys.argv[1]).read_bytes()
+raise SystemExit(0 if data[:2] == b"MZ" and b"Battle.net" in data else 1)
+PY
+  then
+    cp -f "$candidate" "$dest"
+    if [[ -d "$extract" && ! -f "${extract}/Battle.net.exe" ]]; then
+      cp -f "$candidate" "${extract}/Battle.net.exe"
+    fi
+  fi
 }
 
 find_battlenet_exe() {
   battlenet_app_ready || return 0
-  local root="${WOW_PREFIX}/pfx/drive_c/Program Files (x86)/Battle.net"
-  local default_exe="${root}/Battle.net.exe"
-  local extract_exe="${root}/.battle.net/.extract/Battle.net.exe"
+  repair_battlenet_launcher || true
+  local root default_exe extract_exe
+  root="$(battlenet_root)"
+  default_exe="${root}/Battle.net.exe"
+  extract_exe="${root}/.battle.net/.extract/Battle.net.exe"
   if [[ -f "$default_exe" ]]; then
     printf '%s' "$default_exe"
     return

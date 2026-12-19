@@ -2,7 +2,8 @@
 
 ## Battle.net / Forever
 
-- `Battle.net.exe not found` → run `./scripts/install-battlenet-desktop.sh` from **Desktop Mode**.
+- `Battle.net.exe not found` → run `./scripts/install-battlenet-desktop.sh` from **Desktop Mode**. Launch also restores the stub from `.battle.net/.extract/Battle.net.exe` or a leftover `temp_*.exe` after an interrupted Battle.net update.
+- Steam game view starts WoW Forever and immediately returns to the library → Battle.net’s self-update deleted `Battle.net.exe` (and may have left a partial `Battle.net.NNNNN` folder). Restore a complete launcher payload, then relaunch. Do not force Steam Proton on the shortcut.
 - Sign-in window is black on Steam Deck Desktop → `./scripts/launch-battlenet-proton.sh` switches Qt to software rendering and turns hardware acceleration off in `Battle.net.config`. Relaunch from Desktop Mode (a window started over SSH is killed when that session closes).
 - Forever missing AddOns folder → launch Forever once from Battle.net first.
 - Gaming Mode shortcut fails → confirm the non-Steam entry points at `scripts/launch-battlenet-lutris.sh`, Steam Input on, Steam Proton **not** forced.
