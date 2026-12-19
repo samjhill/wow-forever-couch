@@ -9,6 +9,8 @@ Flavor: **WoW Forever** client under `_forever_`, interface **`16001`** (game ve
 Forever files are refreshed from the CurseForge file list (game version `1.60.x` only):
 
 - **Once a day**, around 04:00, via the user timer `wow-curseforge-addons.timer` (catches up after boot if the machine was off)
+- The job waits for CurseForge DNS, then retries if Wi-Fi is still coming back after sleep or boot
+- When one or more addons actually change, a desktop notification pops up: `<x> addons updated. I love you, Ashley`
 - Battle.net launch does not download addons. A full repo sync only refreshes that timer.
 
 ```bash
@@ -60,14 +62,16 @@ First-run must be in **Desktop Mode** (Gaming Mode cannot finish the GUI setup):
 | Forever Dungeon Routes | 1735098 | `ForeverDungeonRoutes-1.5.5.zip` (`## Interface: 16001`) | — | Dungeon and raid route map (`/fdr`). Leave **My position in dungeons** off so it does not take the quest-navigation marker from Questie |
 | Hunter's Field Guide | 1715100 | `HuntersFieldGuide-1.5.0.zip` (`1.60.1`) | — | Hunter beast journal: tames, abilities, and spawns |
 | What's Training? | 324944 | `WhatsTraining-11.4.11.zip` (`1.60.1`) | — | Spellbook list of class and profession spells you can learn at your level. `/wt` on Forever |
-| Lore Forever | 1715510 | `LoreForever.zip` (`## Version: 0.37.0`, `## Interface: 16001`) | ships `LoreForever_Voice_Default*` | Zone/NPC/quest lore panel + optional story narration (`/lore`) |
+| Lore Forever | 1715510 | `LoreForever.zip` (`## Interface: 16001`) | male narrator packs `1762514` and `1762515` | Zone/NPC/quest lore panel + optional story narration (`/lore`) |
+| Lore Forever Male Narrator | 1762514 | `LoreForever_Voice_Default-*.zip` | installs `LoreForever_Voice_Default` and `LoreForever_Voice_Default_Alliance` | Default male English stories, including Alliance lands |
+| Lore Forever Male Narrator Horde | 1762515 | `LoreForever_Voice_Default_Horde-*.zip` | — | Male English Horde lands narration |
 | The Fishing Log | 1702832 | `TheFishingLog-1.1.8.zip` (`## Version: 1.1.8`, `## Interface: 16001`) | optional Auctionator/TSM for catch value | Catch log, journal, spot records, matches (`/tfl`). 1.0.x crashes on Forever's secret values |
 
 **Nameplate choice:** Plater (not Platynator). Plater Forever file exists and better matches bear-tank needs (threat colors, enemy casts, scripting). Do not install both.
 
 **DialogKey:** Not installed. Immersion already owns keyboard/gamepad quest + gossip confirms (`padaccept` = PAD1); DialogKey would only add StaticPopup Space-click and overlaps Immersion’s baked-in numbers.
 
-**Lore Forever:** Lore Q&A and zone primers, not the quest dubber. Leave **Speak quest dialogue** off (addon default). The zip may include `LoreForever_Voice_QuestGivers_Start`; the updater leaves that pack disabled so it does not talk over Spoken. Do **not** enable Lore Forever Quest Dialogue packs or Chatty Little NPC alongside Spoken. Spoken already narrates places; turn off one of the two if zone stories play twice. Optional extra narrator language packs are fine; male English packs ship in the main zip. Untested in live Forever until launch checklist.
+**Lore Forever:** Lore Q&A and zone primers, not the quest dubber. Leave **Speak quest dialogue** off (addon default). The main zip is the addon only. Male English narration comes from CurseForge projects `1762514` (`LoreForever_Voice_Default` + `LoreForever_Voice_Default_Alliance`) and `1762515` (`LoreForever_Voice_Default_Horde`). The updater leaves `LoreForever_Voice_QuestGivers_Start` disabled so it does not talk over Spoken. Do **not** enable Lore Forever Quest Dialogue packs or Chatty Little NPC alongside Spoken. Spoken already narrates places; turn off one of the two if zone stories play twice. Optional extra narrator language packs are fine. Untested in live Forever until launch checklist.
 
 **The Fishing Log:** Forever-only fishing tracker. No overlap with the couch stack (profession QoL). Optional Auctionator pricing stays available once Auctionator is activated from staging. Untested in live Forever until launch checklist.
 

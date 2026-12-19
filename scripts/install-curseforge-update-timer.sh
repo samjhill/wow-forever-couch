@@ -13,12 +13,16 @@ cat > "${UNIT_DIR}/wow-curseforge-addons.service" <<EOF
 Description=Update WoW Forever CurseForge addons
 After=network-online.target
 Wants=network-online.target
+StartLimitIntervalSec=20min
+StartLimitBurst=4
 
 [Service]
 Type=oneshot
 WorkingDirectory=${REPO_ROOT}
 Environment=WOW_FOREVER_COUCH=${REPO_ROOT}
 ExecStart=${REPO_ROOT}/scripts/update-curseforge-addons.sh
+Restart=on-failure
+RestartSec=90
 Nice=10
 EOF
 
