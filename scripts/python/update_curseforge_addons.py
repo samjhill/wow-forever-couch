@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import socket
 import subprocess
@@ -31,6 +32,12 @@ STATE_NAME = "curseforge-installed.json"
 DNS_HOST = "www.curseforge.com"
 DNS_WAIT_SEC = 90
 UPDATE_ATTEMPTS = 3
+ASHLEY_STEAM_ACCOUNT = "ashleyplatt412"
+STEAM_LOGIN_FILES = (
+    Path.home() / ".local/share/Steam/config/loginusers.vdf",
+    Path.home() / ".steam/steam/config/loginusers.vdf",
+    Path.home() / ".var/app/com.valvesoftware.Steam/config/loginusers.vdf",
+)
 
 
 # Base tocs that list 16001 after another interface. Forever then treats the
@@ -136,8 +143,28 @@ def wait_for_dns(host: str = DNS_HOST, timeout: float = DNS_WAIT_SEC) -> None:
             time.sleep(2)
 
 
+def steam_account_names() -> set[str]:
+    names: set[str] = set()
+    for path in STEAM_LOGIN_FILES:
+        if not path.is_file():
+            continue
+        try:
+            text = path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        names.update(re.findall(r'"AccountName"\s+"([^"]+)"', text))
+    return names
+
+
+def is_ashley_deck() -> bool:
+    return ASHLEY_STEAM_ACCOUNT in steam_account_names()
+
+
 def update_message(count: int) -> str:
-    return f"{count} addons updated. I love you, Ashley"
+    message = f"{count} addons updated"
+    if is_ashley_deck():
+        return f"{message}. I love you, Ashley"
+    return message
 
 
 def _linux_session_env() -> dict[str, str]:
