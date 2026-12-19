@@ -4,7 +4,8 @@
 #
 # Does NOT touch Immersion, Spoken*, or CouchDictateRoute.
 # Does NOT enable staged addons. Does NOT overwrite SavedVariables/profiles.
-# Lore Forever: main zip includes male English narrator packs; do NOT install Quest Dialogue packs
+# Lore Forever: main zip is the addon. Male English narrator packs are separate
+# CurseForge projects. Do NOT install Quest Dialogue packs
 # (Spoken owns quest/gossip speech; Lore's questDialogue defaults off).
 set -euo pipefail
 # shellcheck source=lib.sh
@@ -109,9 +110,13 @@ fetch_forever 94855 forever
 LEA_ZIP="$FETCHED_NAME"
 fetch_forever 100547
 PLA_ZIP="$FETCHED_NAME"
-# Lore Forever (large zip; includes LoreForever + Default/Alliance/Horde narrator packs)
+# Lore Forever addon zip, then the split male narrator packs.
 fetch_forever 1715510
 LORE_ZIP="$FETCHED_NAME"
+fetch_forever 1762514
+LORE_VOICE_ZIP="$FETCHED_NAME"
+fetch_forever 1762515
+LORE_HORDE_ZIP="$FETCHED_NAME"
 # The Fishing Log (Forever fishing tracker / matches)
 fetch_forever 1702832
 FISH_ZIP="$FETCHED_NAME"
@@ -140,7 +145,7 @@ fetch_forever 324944
 WT_ZIP="$FETCHED_NAME"
 
 echo "=== install into AddOns (preserve couch stack) ==="
-for z in "$SYN_ZIP" "$BAG_ZIP" "$LEA_ZIP" "$PLA_ZIP" "$LORE_ZIP" "$FISH_ZIP" "$SPARKLE_ZIP" "$NODESIGHT_ZIP" "$AUTOFEED_ZIP" "$SMARTREBUFF_ZIP" "$QUESTIE_ZIP" "$QUESTIEDB_ZIP" "$HFG_ZIP" "$WT_ZIP"; do
+for z in "$SYN_ZIP" "$BAG_ZIP" "$LEA_ZIP" "$PLA_ZIP" "$LORE_ZIP" "$LORE_VOICE_ZIP" "$LORE_HORDE_ZIP" "$FISH_ZIP" "$SPARKLE_ZIP" "$NODESIGHT_ZIP" "$AUTOFEED_ZIP" "$SMARTREBUFF_ZIP" "$QUESTIE_ZIP" "$QUESTIEDB_ZIP" "$HFG_ZIP" "$WT_ZIP"; do
   unzip_addon_dirs "$z" "$DEST"
 done
 # Forever loads Addon_Forever.toc. Hunter's Field Guide ships that build as _Mainline.toc.
@@ -181,6 +186,8 @@ done
   echo "- $LEA_ZIP"
   echo "- $PLA_ZIP"
   echo "- $LORE_ZIP"
+  echo "- $LORE_VOICE_ZIP"
+  echo "- $LORE_HORDE_ZIP"
   echo "- $FISH_ZIP"
   echo "- $SPARKLE_ZIP"
   echo "- $NODESIGHT_ZIP"

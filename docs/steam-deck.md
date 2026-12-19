@@ -62,7 +62,7 @@ If the shortcut helper fails (no Steam userdata yet), sign into Steam once and r
 After install:
 
 1. **systemd user timer** (~every 6h) → full apply (git pull, repo addons, prefs). It also refreshes the CurseForge timer unit.
-2. **CurseForge addon timer** (daily, ~04:00) → Forever addon zips. Skips while the game is running.
+2. **CurseForge addon timer** (daily, ~04:00) → Forever addon zips. Waits for DNS, retries after wake, skips while the game is running, and pops up `<x> addons updated. I love you, Ashley` when files change.
 3. **Battle.net launch** → quiet quick pull + repo addon sync. It does not download CurseForge addons.  
 
 Manual:

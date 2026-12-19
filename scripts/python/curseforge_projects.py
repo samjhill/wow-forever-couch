@@ -61,6 +61,9 @@ QOL = [
     CurseForgeProject(94855, "Leatrix Plus", name_filter="forever"),
     CurseForgeProject(100547, "Plater"),
     CurseForgeProject(1715510, "Lore Forever"),
+    # Male English narration left the main zip. 1762514 ships Default + Alliance.
+    CurseForgeProject(1762514, "Lore Forever Male Narrator"),
+    CurseForgeProject(1762515, "Lore Forever Male Narrator Horde"),
     CurseForgeProject(1702832, "The Fishing Log"),
     CurseForgeProject(1729017, "Forever Loot Sparkles"),
     CurseForgeProject(1731463, "NodeSight"),
