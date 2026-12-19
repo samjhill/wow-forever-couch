@@ -10,7 +10,7 @@ Forever files are refreshed from the CurseForge file list (game version `1.60.x`
 
 - **Once a day**, around 04:00, via the user timer `wow-curseforge-addons.timer` (catches up after boot if the machine was off)
 - The job waits for CurseForge DNS, then retries if Wi-Fi is still coming back after sleep or boot
-- When one or more addons actually change, a desktop notification pops up: `<x> addons updated. I love you, Ashley`
+- When one or more addons actually change, a desktop notification pops up: `<x> addons updated`. Ashley's Deck adds `I love you, Ashley`
 - Battle.net launch does not download addons. A full repo sync only refreshes that timer.
 
 ```bash
